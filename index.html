@@ -2,363 +2,282 @@
 <html lang="az">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Ana Səhifə - DARK Horror House</title>
-    <meta name="description" content="DARK Horror House - Sumqayıtın ən qorxulu və adrenalin dolu qorxu evi. 7/24 rezervasiya üçün dark.az saytına daxil olun.">
-    <link rel="icon" type="image/png" href="logo.png">
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark.Az — Təmirdədir</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
-        
-        :root {
-            --bg: #030303;
-            --surface: #0a0a0a;
-            --surface-light: #141414;
-            --primary: #d90000;
-            --primary-hover: #ff1a1a;
-            --text: #ffffff;
-            --text-muted: #888888;
-            --border: #222222;
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
-        body { background: var(--bg); color: var(--text); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-        
-        /* Top Navigation */
-        .topbar { position: fixed; top: 0; width: 100%; height: 70px; background: rgba(3,3,3,0.9); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; z-index: 100; border-bottom: 1px solid var(--border); }
-        .topbar-left { display: flex; align-items: center; gap: 15px; }
-        #musicControl { font-size: 20px; cursor: pointer; transition: transform 0.3s; }
-        #musicControl:hover { transform: scale(1.1); color: var(--primary); }
-        .topbar-title { font-weight: 800; font-size: 1.1rem; letter-spacing: 2px; text-transform: uppercase; }
-        .burger { font-size: 28px; cursor: pointer; transition: 0.3s; color: var(--text); }
-        .burger.close { transform: rotate(90deg); color: var(--primary); }
+        body {
+            background: radial-gradient(circle at top, #1b0b0e 0%, #09090b 60%, #000000 100%);
+            color: #ffffff;
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
 
-        /* Side Menu */
-        .side-menu { position: fixed; top: 0; right: -100%; width: 280px; height: 100vh; background: var(--surface); border-left: 1px solid var(--border); z-index: 99; transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; padding-top: 90px; box-shadow: -5px 0 20px rgba(0,0,0,0.9); }
-        .side-menu.active { right: 0; }
-        .side-menu a { padding: 15px 30px; font-size: 16px; font-weight: 600; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border); transition: 0.3s; }
-        .side-menu a:hover { background: rgba(217,0,0,0.1); color: var(--primary); padding-left: 35px; border-left: 3px solid var(--primary); }
+        /* Qar yağışı üçün canvas */
+        #snow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
 
-        /* Main App Container */
-        .app-container { width: 100%; max-width: 500px; margin: 0 auto; padding: 20px; padding-top: 90px; padding-bottom: 100px; }
+        /* Üstdəki dekorativ Yeni il işıqları */
+        .lights {
+            position: fixed;
+            top: -10px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            z-index: 2;
+            pointer-events: none;
+        }
 
-        /* Hero Section */
-        .hero { text-align: center; padding: 20px 0 30px 0; animation: fadeIn 0.8s ease forwards; }
-        .hero img.logo-img { width: 120px; margin-bottom: 20px; filter: drop-shadow(0 0 10px rgba(255,0,0,0.3)); }
-        .hero h1 { font-size: 2rem; font-weight: 800; line-height: 1.2; margin-bottom: 15px; text-transform: uppercase; }
-        .hero p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; margin-bottom: 25px; padding: 0 10px; }
+        .light {
+            width: 12px;
+            height: 18px;
+            border-radius: 50%;
+            animation: glow 2s infinite alternate;
+        }
 
-        /* Buttons */
-        .btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; background: var(--primary); color: #fff; border: none; padding: 16px 20px; font-size: 16px; font-weight: 600; text-transform: uppercase; border-radius: 10px; cursor: pointer; transition: all 0.3s; text-decoration: none; box-shadow: 0 4px 15px rgba(217,0,0,0.2); margin-bottom: 15px; }
-        .btn:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(217,0,0,0.4); }
-        .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--text); box-shadow: none; }
-        .btn-outline:hover { background: rgba(217,0,0,0.1); }
-        
-        /* Stats Grid */
-        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px; animation: fadeIn 1s ease forwards; }
-        .stat-card { background: var(--surface-light); border: 1px solid var(--border); padding: 15px; border-radius: 12px; text-align: center; font-size: 14px; font-weight: 600; transition: 0.3s; }
-        .stat-card:hover { border-color: var(--primary); }
-        .stat-card.full-width { grid-column: span 2; }
-        .stat-card.highlight { border-color: var(--primary); background: rgba(217,0,0,0.05); }
+        .light:nth-child(3n+1) {
+            background: #e63946;
+            box-shadow: 0 0 18px 4px rgba(230, 57, 70, 0.7);
+            animation-delay: 0s;
+        }
 
-        /* Cards */
-        .card { background: var(--surface-light); border: 1px solid var(--border); border-radius: 12px; padding: 25px 20px; margin-bottom: 30px; animation: fadeIn 1.2s ease forwards; }
-        .card-title { color: var(--primary); font-size: 1.1rem; font-weight: 800; text-transform: uppercase; margin-bottom: 15px; text-align: center; }
-        
-        /* Inputs */
-        .input-field { width: 100%; padding: 14px; background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 8px; margin-bottom: 15px; font-size: 14px; outline: none; transition: 0.3s; }
-        .input-field:focus { border-color: var(--primary); box-shadow: 0 0 10px rgba(217,0,0,0.2); }
-        
-        /* Reviews */
-        .review-item { background: var(--surface); padding: 15px; margin-top: 15px; border-radius: 8px; border-left: 3px solid var(--primary); font-size: 14px; }
-        
-        /* Modals & Popups */
-        .popup { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 2000; }
-        .popup-box { background: var(--surface-light); border: 1px solid var(--border); padding: 30px 20px; border-radius: 16px; width: 90%; max-width: 400px; text-align: center; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.9); }
-        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; color: var(--text-muted); transition: 0.3s; }
-        .close-btn:hover { color: var(--primary); }
-        
-        /* Chat Box */
-        #chatMessages { flex-grow: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 15px; height: 250px; overflow-y: auto; text-align: left; margin-bottom: 15px; font-size: 14px; }
-        .chat-input-wrapper { display: flex; gap: 10px; }
-        
-        /* TikTok Badge */
-        .tiktok-live-badge { position: fixed; bottom: 20px; left: 20px; background: rgba(10,10,10,0.9); border: 1px solid var(--border); color: var(--text); padding: 12px 20px; border-radius: 30px; display: flex; align-items: center; gap: 10px; text-decoration: none; z-index: 1000; font-weight: 600; font-size: 13px; backdrop-filter: blur(5px); transition: 0.3s; }
-        .tiktok-dot { width: 10px; height: 10px; background: #555; border-radius: 50%; }
-        .live-active { border-color: var(--primary); }
-        .live-active .tiktok-dot { background: var(--primary); box-shadow: 0 0 10px var(--primary); animation: blink 1s infinite; }
-        @keyframes blink { 50% { opacity: 0.3; } }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .light:nth-child(3n+2) {
+            background: #ffd166;
+            box-shadow: 0 0 18px 4px rgba(255, 209, 102, 0.7);
+            animation-delay: 0.7s;
+        }
 
-        /* Footer */
-        footer { text-align: center; padding: 30px 20px; border-top: 1px solid var(--border); background: var(--surface); }
-        .social-links a { display: inline-block; margin: 0 10px; opacity: 0.7; transition: 0.3s; }
-        .social-links a:hover { opacity: 1; transform: scale(1.1); }
-        .social-links img { width: 24px; filter: invert(1); }
+        .light:nth-child(3n+3) {
+            background: #2a9d8f;
+            box-shadow: 0 0 18px 4px rgba(42, 157, 143, 0.7);
+            animation-delay: 1.4s;
+        }
+
+        @keyframes glow {
+            0% { opacity: 0.45; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1.05); }
+        }
+
+        /* Əsas konteyner */
+        .card {
+            position: relative;
+            z-index: 3;
+            background: rgba(18, 18, 22, 0.78);
+            border: 1px solid rgba(255, 209, 102, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 48px 36px;
+            border-radius: 20px;
+            max-width: 540px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 40px rgba(230, 57, 70, 0.12);
+        }
+
+        .brand {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, #ffffff, #ffd166, #e63946);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(230, 57, 70, 0.15);
+            border: 1px solid rgba(230, 57, 70, 0.5);
+            color: #ff6b6b;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 50px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+            color: #f8f9fa;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #b8b8c2;
+            margin-bottom: 28px;
+        }
+
+        /* Yüklənmə xətti */
+        .progress-wrap {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 28px;
+        }
+
+        .progress-bar {
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, #e63946, #ffd166);
+            border-radius: 10px;
+            animation: loading 2.4s ease-in-out infinite;
+        }
+
+        @keyframes loading {
+            0% { transform: translateX(-100%); }
+            50% { transform: translateX(120%); }
+            100% { transform: translateX(250%); }
+        }
+
+        .new-year {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.95rem;
+            color: #ffd166;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .footer {
+            margin-top: 14px;
+            font-size: 0.8rem;
+            color: #6c6c77;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 36px 22px;
+            }
+            .brand {
+                font-size: 2.2rem;
+            }
+            h1 {
+                font-size: 1.4rem;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <!-- TOP BAR -->
-    <div class="topbar">
-        <div class="topbar-left">
-            <div id="musicControl" onclick="toggleMusic()">
-                <span id="musicIcon">🔇</span>
-            </div>
+    <canvas id="snow"></canvas>
+
+    <!-- Dekorativ işıqlar -->
+    <div class="lights" id="lights"></div>
+
+    <div class="card">
+        <div class="brand">Dark.Az</div>
+        <div class="badge">Yenilənmə işləri</div>
+        <h1>Saytımız təmirdədir</h1>
+        <p>
+            Sizə daha yaxşı və sürətli xidmət göstərmək üçün saytımızda texniki yenilənmə işləri aparılır. Tezliklə yenidən xidmətinizdə olacağıq!
+        </p>
+
+        <div class="progress-wrap">
+            <div class="progress-bar"></div>
         </div>
-        <div class="topbar-title">DARK</div>
-        <div class="burger" onclick="toggleMenu()" id="burger">☰</div>
+
+        <div class="new-year">❄️ Yeni iliniz mübarək! 🎄</div>
+        <div class="footer">&copy; 2026 Dark.Az</div>
     </div>
 
-    <!-- SIDE MENU -->
-    <div class="side-menu" id="menu">
-        <a href="index.html">Ana Səhifə</a>
-        <a href="about.html">Haqqımızda</a>
-        <a href="games.html">Oyunlarımız</a>
-        <a href="rejimler.html">Rejimlər</a>
-        <a href="reyler.html">Sizin rəyləriniz</a>
-    </div>
-
-    <div class="app-container">
-        
-        <!-- HERO SECTION -->
-        <header class="hero">
-            <img src="logo.png" alt="DARK Logo" class="logo-img" onerror="this.style.display='none'">
-            <h1>QORXUNU HİSS ET,<br><span style="color:var(--primary);">ÇIXIŞI TAP!</span></h1>
-            <p>DARK, Sumqayıtda ən qorxulu təcrübədir. Fərqli ssenarilər, real atmosfer və unudulmaz adrenalin.</p>
-            
-            <a href="reserve.html" class="btn">Rezervasiya et</a>
-            <button onclick="openNavPopup()" class="btn btn-outline">Yarışma Qeydiyyatı</button>
-            <button onclick="openLiveChat()" class="btn btn-outline" style="border: none; background: var(--surface-light);">
-                <img src="chat-logo.png" alt="Chat" style="width: 20px; margin-right:8px;" onerror="this.style.display='none'"> 7/24 Canlı Dəstək
-            </button>
-        </header>
-
-        <!-- STATS / INFO -->
-        <div class="stats-grid">
-            <div class="stat-card">⏱ 1 saat</div>
-            <div class="stat-card">💵 10 AZN</div>
-            <div class="stat-card full-width">👥 2 - 25 nəfər</div>
-            <div class="stat-card full-width highlight" style="color: var(--primary);">🎁 Qrup endirimləri mövcuddur</div>
-            <div class="stat-card full-width" style="font-size: 18px; font-weight: 800;">50.000+ Müştəri</div>
-        </div>
-
-        <!-- ADDRESS -->
-        <div class="card" style="text-align: center;">
-            <div class="card-title">📍 ÜNVANIMIZ</div>
-            <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px; line-height: 1.6;">Sumqayıt şəhəri. Mərkəzi poçt ilə üzbəüz, Gimnaziyanın yanı.</p>
-            <a href="https://maps.google.com/?q=Sumqayit+Dark+Horror+House" target="_blank" class="btn btn-outline" style="margin-bottom:0; font-size: 14px;">🗺 Google Maps-də aç</a>
-        </div>
-
-        <!-- REVIEWS -->
-        <div class="card">
-            <div class="card-title">Müştəri Rəyləri</div>
-            <input type="text" id="revName" placeholder="Adınız" class="input-field">
-            <textarea id="revText" placeholder="Rəyiniz..." class="input-field" rows="3"></textarea>
-            <button id="sendBtn" onclick="sendReview()" class="btn" style="font-size: 14px; padding: 12px;">Rəy Yaz</button>
-            <div id="displayReviews"></div>
-            <a href="reyler.html" style="display:block; text-align:center; color:var(--text-muted); margin-top:20px; text-decoration:none; font-size:13px; font-weight: 600;">Bütün rəyləri oxu →</a>
-        </div>
-
-    </div>
-
-    <!-- POPUPS & MODALS -->
-    
-    <!-- Admin Modal -->
-    <div id="adminPopup" class="popup">
-        <div class="popup-box">
-            <span class="close-btn" onclick="closeAdminPopup()">✕</span>
-            <div class="card-title">Admin Girişi</div>
-            <input type="password" id="adminPass" placeholder="Şifrəni daxil edin..." class="input-field">
-            <button onclick="checkAdminPassword()" class="btn">Daxil Ol</button>
-            <p id="errorMsg" style="color: var(--primary); display: none; font-size: 13px; margin-top: 10px;">Şifrə səhvdir!</p>
-        </div>
-    </div>
-
-    <!-- Nav Modal -->
-    <div id="navPopup" class="popup">
-        <div class="popup-box">
-            <span class="close-btn" onclick="closeNavPopup()">✕</span>
-            <div class="card-title">Siniflər Arası Yarışma</div>
-            <button onclick="window.location.href='qeydiyyat.html'" class="btn">Qeydiyyatdan keç</button>
-            <button onclick="window.location.href='neticeler.html'" class="btn btn-outline">Nəticələrə bax</button>
-        </div>
-    </div>
-
-    <!-- Live Chat Modal -->
-    <div class="popup" id="liveChatPopup">
-        <div class="popup-box" style="display: flex; flex-direction: column;">
-            <span class="close-btn" onclick="closeLiveChat()">✕</span>
-            <div class="card-title">Canlı Dəstək</div>
-            
-            <div id="nickStep">
-                <input type="text" id="chatNick" class="input-field" placeholder="Adınızı yazın...">
-                <button class="btn" onclick="startChat()">Daxil Ol</button>
-            </div>
-            
-            <div id="chatStep" style="display: none; flex-direction: column; width: 100%;">
-                <div id="chatMessages"></div>
-                <div class="chat-input-wrapper">
-                    <input type="text" id="chatMsgInput" placeholder="Mesaj..." class="input-field" style="margin-bottom:0;">
-                    <button onclick="sendChatMessage()" class="btn" style="width:auto; margin-bottom:0; padding:0 20px;">Göndər</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- TIKTOK BADGE -->
-    <a href="https://www.tiktok.com/@darkqorxuevi" target="_blank" id="tiktokLiveBadge" class="tiktok-live-badge">
-        <div class="tiktok-dot" id="tiktokDot"></div>
-        <span id="tiktokText">Canlıda deyilik</span>
-    </a>
-
-    <!-- AUDIO -->
-    <audio id="bgMusic" loop>
-        <source src="music.mp3" type="audio/mpeg">
-    </audio>
-
-    <!-- FOOTER -->
-    <footer>
-        <div class="social-links" style="margin-bottom: 20px;">
-            <a href="https://www.instagram.com/darkqorxuevi" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram"></a>
-            <a href="https://www.tiktok.com/@darkqorxuevi" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok"></a>
-            <a href="https://wa.me/994993121709" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp"></a>
-        </div>
-        <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 15px;">© 2026 DARK Horror House. Bütün hüquqlar qorunur.</p>
-        <span onclick="openAdminPopup()" style="opacity:0.3; font-size:11px; cursor:pointer; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Admin Panel</span>
-    </footer>
-
-    <!-- JAVASCRIPT (Functionality Preserved) -->
     <script>
-        const telegramBotToken = "8733282097:AAEfZWuC0FnbtaJ2ngBYCzjw4oN1N_-Uhvk";
-        const telegramChatId = "7766487634";
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbzC2Or58ry4WSpllHfM58eG_gmFa5A4LGjv-NUnrT_Rk4mnm5BopssJ30q8YuOeaX9X/exec';
-        let userNickname = "";
-        let lastUpdateId = 0;
-
-        // UI Functions
-        function toggleMenu() { 
-            const menu = document.getElementById("menu");
-            const burger = document.getElementById("burger");
-            menu.classList.toggle("active");
-            if(menu.classList.contains("active")) {
-                burger.innerHTML = "✕";
-                burger.classList.add("close");
-            } else {
-                burger.innerHTML = "☰";
-                burger.classList.remove("close");
-            }
-        }
-        function openNavPopup() { document.getElementById('navPopup').style.display = 'flex'; }
-        function closeNavPopup() { document.getElementById('navPopup').style.display = 'none'; }
-        function openAdminPopup() { document.getElementById("adminPopup").style.display = "flex"; }
-        function closeAdminPopup() { document.getElementById("adminPopup").style.display = "none"; document.getElementById("errorMsg").style.display = "none"; }
-        function openLiveChat() { document.getElementById("liveChatPopup").style.display = "flex"; }
-        function closeLiveChat() { document.getElementById("liveChatPopup").style.display = "none"; }
-
-        function checkAdminPassword() {
-            if(document.getElementById("adminPass").value === "admindark1903") window.location.href="admin.html";
-            else document.getElementById("errorMsg").style.display = "block";
+        // Üst işıqları dinamik yaratmaq
+        const lightsContainer = document.getElementById('lights');
+        const lightCount = Math.floor(window.innerWidth / 55);
+        for (let i = 0; i < lightCount; i++) {
+            const bulb = document.createElement('div');
+            bulb.className = 'light';
+            lightsContainer.appendChild(bulb);
         }
 
-        // TikTok Status Check
-        function checkTikTokLive() {
-            const status = localStorage.getItem('tiktokLiveStatus');
-            const badge = document.getElementById('tiktokLiveBadge');
-            const text = document.getElementById('tiktokText');
+        // Qar yağışı effekti
+        const canvas = document.getElementById('snow');
+        const ctx = canvas.getContext('2d');
 
-            if (status === 'true') {
-                badge.classList.add('live-active');
-                text.innerText = "🔴 HAZIRDA CANLIDAYIQ!";
-            } else {
-                badge.classList.remove('live-active');
-                text.innerText = "Canlıda deyilik";
-            }
-        }
-        setInterval(checkTikTokLive, 2000);
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
 
-        // Reviews System
-        async function sendReview() {
-            const name = document.getElementById("revName").value.trim();
-            const text = document.getElementById("revText").value.trim();
-            if(!name || !text) return alert("Boş buraxmayın!");
-            
-            const btn = document.getElementById("sendBtn");
-            btn.disabled = true; btn.innerText = "Göndərilir...";
+        const snowflakes = [];
+        const flakeCount = 85;
 
-            try {
-                await fetch(`${scriptURL}?action=add&name=${encodeURIComponent(name)}&text=${encodeURIComponent(text)}`, { mode: 'no-cors' });
-                alert("Rəyiniz göndərildi!");
-                location.reload();
-            } catch(e) { alert("Xəta baş verdi."); btn.disabled = false; }
-        }
-
-        async function loadReviews() {
-            const div = document.getElementById("displayReviews");
-            try {
-                const res = await fetch(`${scriptURL}?action=read`);
-                const data = await res.json();
-                div.innerHTML = data.slice(0, 2).map(r => `<div class="review-item"><strong style="color:var(--text);">${r.name}</strong><p style="color:var(--text-muted); margin-top:5px;">${r.text}</p></div>`).join('');
-            } catch(e) { div.innerHTML = ""; }
-        }
-
-        // Chat System
-        function startChat() {
-            const nick = document.getElementById("chatNick").value.trim();
-            if(!nick) return alert("Adınızı yazın!");
-            userNickname = nick;
-            document.getElementById("nickStep").style.display = "none";
-            document.getElementById("chatStep").style.display = "flex";
-            setInterval(fetchTelegramMessages, 3000);
-        }
-
-        function sendChatMessage() {
-            const input = document.getElementById("chatMsgInput");
-            const text = input.value.trim();
-            if(!text) return;
-            addMessageToChat("Siz", text, "var(--primary)");
-            input.value = "";
-            fetch(`https://api.telegram.org/bot${telegramBotToken}/sendMessage?chat_id=${telegramChatId}&text=${encodeURIComponent("["+userNickname+"]: "+text)}`);
-        }
-
-        function fetchTelegramMessages() {
-            fetch(`https://api.telegram.org/bot${telegramBotToken}/getUpdates?offset=${lastUpdateId + 1}`)
-            .then(res => res.json()).then(data => {
-                if(data.ok && data.result.length > 0) {
-                    data.result.forEach(update => {
-                        lastUpdateId = update.update_id;
-                        if(update.message && update.message.text) {
-                            const msg = update.message.text;
-                            const tag = `@${userNickname.toLowerCase()}`;
-                            if(msg.toLowerCase().startsWith(tag)) addMessageToChat("Admin", msg.substring(tag.length).trim(), "#ffffff");
-                        }
-                    });
-                }
+        for (let i = 0; i < flakeCount; i++) {
+            snowflakes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.8 + 1,
+                d: Math.random() * 1.2 + 0.5,
+                drift: Math.random() * 0.6 - 0.3
             });
         }
 
-        function addMessageToChat(sender, text, color) {
-            const box = document.getElementById("chatMessages");
-            box.innerHTML += `<div style="margin-bottom:8px;"><strong style="color:${color}">${sender}:</strong> <span style="color:var(--text-muted);">${text}</span></div>`;
-            box.scrollTop = box.scrollHeight;
+        function drawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+            ctx.beginPath();
+            for (let i = 0; i < flakeCount; i++) {
+                const f = snowflakes[i];
+                ctx.moveTo(f.x, f.y);
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+            }
+            ctx.fill();
+            updateSnow();
+            requestAnimationFrame(drawSnow);
         }
 
-        // Audio System
-        const audio = document.getElementById("bgMusic");
-        function toggleMusic() {
-            if (audio.paused) { 
-                audio.play(); 
-                document.getElementById("musicIcon").innerText = "🔊"; 
-            } else { 
-                audio.pause(); 
-                document.getElementById("musicIcon").innerText = "🔇"; 
+        function updateSnow() {
+            for (let i = 0; i < flakeCount; i++) {
+                const f = snowflakes[i];
+                f.y += f.d;
+                f.x += f.drift;
+
+                if (f.y > height) {
+                    snowflakes[i] = {
+                        x: Math.random() * width,
+                        y: -5,
+                        r: f.r,
+                        d: f.d,
+                        drift: f.drift
+                    };
+                }
+                if (f.x > width) f.x = 0;
+                if (f.x < 0) f.x = width;
             }
         }
 
-        window.onload = function() {
-            loadReviews();
-            checkTikTokLive();
-        };
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        drawSnow();
     </script>
 </body>
 </html>
